@@ -4,7 +4,7 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-// ---------- CONFIGURACIÓN (cámbiala) ----------
+// ---------- CONFIGURACIÓN 
 const char* WIFI_SSID  = "TU_WIFI";
 const char* WIFI_PASS  = "TU_CLAVE";
 const char* SERVER_URL = "http://IP_DEL_SERVIDOR:5000/api/lecturas";
@@ -16,7 +16,7 @@ const int LED_VERDE    = 25;
 const int LED_AMARILLO = 26;
 const int LED_ROJO     = 27;
 
-// ---------- UMBRALES (calibrar con el Monitor Serial) ----------
+// ---------- UMBRALES 
 int UMBRAL_1 = 300;    // por encima: actividad moderada
 int UMBRAL_2 = 1200;   // por encima: ruido crítico
 
