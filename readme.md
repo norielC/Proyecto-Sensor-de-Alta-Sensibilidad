@@ -34,12 +34,12 @@ flowchart LR
 
 ## Conexiones
 
-| Componente                    | Pin del ESP32 | Notas del montaje|
+| Componente | Pin del ESP32 |
 |---|---|
 | Sensor de sonido (salida analógica) | GPIO 34 |
-| LED verde                           | GPIO 25 |
-| LED amarillo                        | GPIO 26 |
-| LED rojo                            | GPIO 27 |
+| LED verde | GPIO 25 |
+| LED amarillo | GPIO 26 |
+| LED rojo | GPIO 27 |
 
 Alimentación del sensor, resistencias de los LEDs y demás detalles del montaje: **completar según el montaje real** y agregar el diagrama en `docs/conexiones.png`.
 
