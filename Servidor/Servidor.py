@@ -28,21 +28,18 @@ def conectar():
 
 
 def enviar_whatsapp(texto):
-    telefono = os.getenv("WHATSAPP_PHONE")
+    """Envía un WhatsApp con la API gratuita de CallMeBot (uso personal)."""
+    telefono = os.getenv("WHATSAPP_PHONE")      # formato internacional, ej: +507XXXXXXXX
     apikey = os.getenv("WHATSAPP_APIKEY")
     if not telefono or not apikey:
         print("WhatsApp no configurado (faltan WHATSAPP_PHONE / WHATSAPP_APIKEY)")
         return False
-
-    # OJO: verifica el endpoint y parámetros exactos de tu cuenta en TextMeBot
     url = (
-        "https://api.textmebot.com/send.php?"
-        + urllib.parse.urlencode({"recipient": telefono, "apikey": apikey, "text": texto})
+        "https://api.textmebot.com/addphone.php?"
+            + urllib.parse.urlencode({"recipient": telefono, "text": texto, "apikey": apikey})
     )
     try:
         with urllib.request.urlopen(url, timeout=10) as r:
-            cuerpo = r.read().decode("utf-8", errors="replace")
-            print(f"Respuesta WhatsApp ({r.status}): {cuerpo}")
             return r.status == 200
     except Exception as e:
         print("Error enviando WhatsApp:", e)
