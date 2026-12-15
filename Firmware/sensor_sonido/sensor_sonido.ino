@@ -5,9 +5,9 @@
 #include <HTTPClient.h>
 
 // ---------- CONFIGURACIÓN 
-const char* WIFI_SSID  = "TU_WIFI";
-const char* WIFI_PASS  = "TU_CLAVE";
-const char* SERVER_URL = "http://IP_DEL_SERVIDOR:5000/api/lecturas";
+const char* WIFI_SSID  = "Deysi";
+const char* WIFI_PASS  = "Nayelis27";
+const char* SERVER_URL = "http://192.168.0.13/api/lecturas";
 const char* DISPOSITIVO = "centinela-01";
 
 // ---------- PINES ----------
