@@ -51,8 +51,6 @@ flowchart LR
 | Microcontrolador (GND.1) | Riel superior negativo tn.4 |
 | Microcontrolador (3V3) | Riel superior positivo tp.15 |
 
-Alimentación del sensor, resistencias de los LEDs y demás detalles del montaje: **completar según el montaje real** y agregar el diagrama en `docs/conexiones.png`.
-
 ## Comunicación
 
 - **Protocolo:** HTTP. `POST /api/lecturas` (envío) y `GET /api/lecturas?limit=50` (consulta).
