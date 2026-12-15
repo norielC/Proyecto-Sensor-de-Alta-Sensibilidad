@@ -34,8 +34,8 @@ def enviar_whatsapp(texto):
         print("WhatsApp no configurado (faltan WHATSAPP_PHONE / WHATSAPP_APIKEY)")
         return False
     url = (
-        "https://api.callmebot.com/whatsapp.php?"
-        + urllib.parse.urlencode({"phone": telefono, "text": texto, "apikey": apikey})
+        "https://api.textmebot.com/send.php?"
+            + urllib.parse.urlencode({"recipient": telefono, "text": texto, "apikey": apikey})
     )
     try:
         with urllib.request.urlopen(url, timeout=10) as r:
