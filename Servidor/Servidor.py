@@ -35,7 +35,7 @@ def enviar_whatsapp(texto):
         print("WhatsApp no configurado (faltan WHATSAPP_PHONE / WHATSAPP_APIKEY)")
         return False
     url = (
-        "https://api.textmebot.com/send.php?"
+        "https://api.textmebot.com/addphone.php?"
             + urllib.parse.urlencode({"recipient": telefono, "text": texto, "apikey": apikey})
     )
     try:
