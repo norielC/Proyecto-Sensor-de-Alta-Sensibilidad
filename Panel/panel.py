@@ -9,46 +9,181 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-st.set_page_config(page_title="Centinela Acústico", page_icon="🎧", layout="wide")
+st.set_page_config(page_title="Centinela Acústico", layout="wide")
 
-VERDE = "#22c55e"
-AMBAR = "#f59e0b"
-ROJO = "#ef4444"
-AZUL = "#38bdf8"
-GRIS = "#94a3b8"
+VERDE = "#34d399"
+AMBAR = "#fbbf24"
+ROJO = "#f87171"
+MORADO = "#a855f7"
+LILA = "#c084fc"
+GRIS = "#9ca3af"
 
 ESTADOS = {
-    "calma": (VERDE, "🟢", "Calma", "Silencio adecuado"),
-    "moderado": (AMBAR, "🟡", "Moderado", "Conversación o actividad"),
-    "alerta": (ROJO, "🔴", "Ruido excesivo", "Nivel crítico"),
+    "calma": (VERDE, "Calma", "Ambiente silencioso dentro del rango esperado"),
+    "moderado": (AMBAR, "Moderado", "Actividad o conversación perceptible"),
+    "alerta": (ROJO, "Ruido excesivo", "Supera el umbral de tranquilidad"),
 }
 
-# Estilos que funcionan tanto en tema claro como oscuro
 st.markdown(
     """
     <style>
-    .bloque-titulo { padding: 4px 0 14px 0; }
-    .bloque-titulo h1 { margin: 0; font-size: 2.2rem; }
-    .bloque-titulo p { margin: 2px 0 0 0; opacity: .7; font-size: 1.02rem; }
-    .banner {
-        border-radius: 16px; padding: 18px 24px; margin-bottom: 18px;
-        display: flex; align-items: center; gap: 18px;
-        border: 1px solid rgba(128,128,128,.25);
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    html, body, [data-testid="stAppViewContainer"] {
+        background-color: #0b0a10;
+        color: #f3effb;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-    .banner .icono { font-size: 2.6rem; line-height: 1; }
-    .banner .estado { font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
-    .banner .detalle { opacity: .75; font-size: .98rem; margin-top: 2px; }
-    .tarjeta {
-        border-radius: 14px; padding: 16px 20px;
-        background: rgba(128,128,128,.10);
-        border: 1px solid rgba(128,128,128,.25);
+
+    [data-testid="stHeader"] {
+        background-color: rgba(11, 10, 16, 0.85);
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #110e1a;
+        border-right: 1px solid rgba(168, 85, 247, 0.18);
+    }
+
+    h2, .stSubheader {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-weight: 600 !important;
+        font-size: 1.35rem !important;
+        letter-spacing: -0.015em;
+        color: #f5f2fc !important;
+        margin-top: 1.6rem !important;
+        margin-bottom: 0.7rem !important;
+    }
+
+    .encabezado {
+        padding: 4px 0 18px 0;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+        margin-bottom: 20px;
+    }
+
+    .encabezado .kicker {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #c084fc;
+        margin-bottom: 4px;
+    }
+
+    .encabezado h1 {
+        margin: 0;
+        font-size: 2.35rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: #faf7ff;
+    }
+
+    .encabezado p {
+        margin: 6px 0 0 0;
+        font-size: 1rem;
+        color: #b4acc7;
+    }
+
+    .banner-estado {
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 18px;
+        background: #141021;
+        border: 1px solid rgba(168, 85, 247, 0.24);
+    }
+
+    .banner-estado .etiqueta-estado {
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.07em;
+        color: #a89ec0;
+    }
+
+    .banner-estado .titulo-estado {
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        margin-top: 2px;
+    }
+
+    .banner-estado .sub-estado {
+        font-size: 0.94rem;
+        color: #c8c0dc;
+        margin-top: 3px;
+    }
+
+    .tarjeta-metrica {
+        border-radius: 12px;
+        padding: 16px 18px;
+        background: #130f1f;
+        border: 1px solid rgba(168, 85, 247, 0.20);
         height: 100%;
     }
-    .tarjeta .etiqueta { opacity: .7; font-size: .85rem; letter-spacing: .03em;
-                         text-transform: uppercase; }
-    .tarjeta .valor { font-size: 2.1rem; font-weight: 700; margin-top: 4px; }
-    .tarjeta .nota { opacity: .6; font-size: .8rem; margin-top: 2px; }
-    .pie { opacity: .55; font-size: .8rem; text-align: right; margin-top: 8px; }
+
+    .tarjeta-metrica .nombre {
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #aba1c4;
+    }
+
+    .tarjeta-metrica .cifra {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.95rem;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-top: 6px;
+        color: #faf7ff;
+    }
+
+    .tarjeta-metrica .cifra-texto {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-top: 8px;
+    }
+
+    .tarjeta-metrica .subtexto {
+        font-size: 0.82rem;
+        color: #968cac;
+        margin-top: 6px;
+    }
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid rgba(168, 85, 247, 0.24);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #120e1d;
+    }
+
+    [data-testid="stDataFrame"] [role="columnheader"] {
+        background-color: #1d1530 !important;
+        color: #e9d5ff !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-size: 0.86rem !important;
+        font-weight: 600 !important;
+    }
+
+    [data-testid="stDataFrame"] [role="gridcell"] {
+        font-family: 'JetBrains Mono', monospace !important;
+        font-size: 0.84rem !important;
+        color: #efeaf9 !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+
+    .pie-pagina {
+        color: #8f85a8;
+        font-size: 0.8rem;
+        text-align: right;
+        margin-top: 18px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(168, 85, 247, 0.14);
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -78,28 +213,32 @@ def ancho_completo(funcion, objeto, **kw):
         return funcion(objeto, use_container_width=True, **kw)
 
 
-def tarjeta(etiqueta, valor, nota="", color=None):
+def tarjeta(etiqueta, valor, nota="", color=None, es_texto=False):
     estilo = f' style="color:{color}"' if color else ""
+    clase_valor = "cifra-texto" if es_texto else "cifra"
     return (
-        f'<div class="tarjeta"><div class="etiqueta">{html.escape(etiqueta)}</div>'
-        f'<div class="valor"{estilo}>{html.escape(str(valor))}</div>'
-        f'<div class="nota">{html.escape(nota)}</div></div>'
+        f'<div class="tarjeta-metrica">'
+        f'<div class="nombre">{html.escape(etiqueta)}</div>'
+        f'<div class="{clase_valor}"{estilo}>{html.escape(str(valor))}</div>'
+        f'<div class="subtexto">{html.escape(nota)}</div>'
+        f"</div>"
     )
 
 
 # ---------------- Barra lateral ----------------
-st.sidebar.header("⚙️ Configuración")
+st.sidebar.header("Configuración")
 umbral = st.sidebar.number_input("Umbral crítico (misma escala del sensor)", value=1200)
 umbral_mod = st.sidebar.number_input("Umbral moderado", value=300)
 cantidad = st.sidebar.slider("Lecturas a mostrar", 50, 1000, 200)
-st.sidebar.caption("El panel se actualiza solo cada 10 segundos.")
+st.sidebar.caption("El panel se actualiza automáticamente cada 10 segundos.")
 
 # ---------------- Encabezado ----------------
 st.markdown(
     """
-    <div class="bloque-titulo">
-      <h1>🎧 Centinela Acústico</h1>
-      <p>Monitoreo del nivel de ruido · Panel histórico</p>
+    <div class="encabezado">
+      <div class="kicker">Monitoreo acústico</div>
+      <h1>Centinela Acústico</h1>
+      <p>Registro continuo y consulta histórica del nivel de sonido</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -115,7 +254,7 @@ def panel():
         (cantidad,),
     )
     if df.empty:
-        st.info("Aún no hay lecturas en la base de datos.")
+        st.info("Aún no hay lecturas registradas en la base de datos.")
         return
 
     df["fecha_hora"] = pd.to_datetime(df["fecha_hora"])
@@ -124,18 +263,15 @@ def panel():
 
     # ----- Banner de estado actual -----
     clave = str(ultimo["estado"]).strip().lower()
-    color, icono, titulo, detalle = ESTADOS.get(
-        clave, (GRIS, "⚪", str(ultimo["estado"]) or "Sin estado", "")
+    color, titulo, detalle = ESTADOS.get(
+        clave, (LILA, str(ultimo["estado"]) or "Sin estado", "Estado reportado por el nodo")
     )
     st.markdown(
         f"""
-        <div class="banner" style="background:{color}22; border-left:8px solid {color};">
-          <div class="icono">{icono}</div>
-          <div>
-            <div class="estado" style="color:{color}">{html.escape(titulo)}</div>
-            <div class="detalle">{html.escape(detalle)} · nivel actual
-            {ultimo['valor']:.0f}</div>
-          </div>
+        <div class="banner-estado" style="border-left: 5px solid {color}; background: linear-gradient(90deg, {color}14 0%, #141021 45%);">
+          <div class="etiqueta-estado">Estado actual</div>
+          <div class="titulo-estado" style="color:{color}">{html.escape(titulo)}</div>
+          <div class="sub-estado">{html.escape(detalle)} · Nivel actual: {ultimo['valor']:.0f}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -151,27 +287,49 @@ def panel():
     # ----- Tarjetas -----
     criticas = int((df["valor"] >= umbral).sum())
     c1, c2, c3, c4 = st.columns(4)
-    c1.markdown(tarjeta("Último nivel", f"{ultimo['valor']:.0f}", "unidades adc"),
-                unsafe_allow_html=True)
-    c2.markdown(tarjeta("Estado actual", titulo, detalle, color),
-                unsafe_allow_html=True)
-    c3.markdown(tarjeta("Máximo mostrado", f"{df['valor'].max():.0f}",
-                        f"promedio {df['valor'].mean():.0f}"),
-                unsafe_allow_html=True)
+    c1.markdown(
+        tarjeta("Último nivel", f"{ultimo['valor']:.0f}", "unidades adc"),
+        unsafe_allow_html=True,
+    )
+    c2.markdown(
+        tarjeta("Estado actual", titulo, detalle, color, es_texto=True),
+        unsafe_allow_html=True,
+    )
+    c3.markdown(
+        tarjeta(
+            "Máximo mostrado",
+            f"{df['valor'].max():.0f}",
+            f"promedio {df['valor'].mean():.0f}",
+        ),
+        unsafe_allow_html=True,
+    )
     c4.markdown(
-        tarjeta("Lecturas críticas", criticas, f"de {len(df)} mostradas",
-                ROJO if criticas else VERDE),
+        tarjeta(
+            "Lecturas críticas",
+            criticas,
+            f"de {len(df)} mostradas",
+            ROJO if criticas else VERDE,
+        ),
         unsafe_allow_html=True,
     )
 
     # ----- Gráfico histórico -----
-    st.subheader("📈 Histórico del nivel de sonido")
+    st.subheader("Histórico del nivel de sonido")
     ymax = max(float(df["valor"].max()), float(umbral)) * 1.12
     escala = alt.Scale(domain=[0, ymax])
 
     base = alt.Chart(df).encode(
-        x=alt.X("fecha_hora:T", title="Fecha y hora"),
-        y=alt.Y("valor:Q", title="Nivel de sonido (adc)", scale=escala),
+        x=alt.X(
+            "fecha_hora:T",
+            title="Fecha y hora",
+            axis=alt.Axis(labelColor="#b4acc7", titleColor="#d8d0ec", gridColor="rgba(168,85,247,0.12)"),
+        ),
+        y=alt.Y(
+            "valor:Q",
+            title="Nivel de sonido (adc)",
+            scale=escala,
+            axis=alt.Axis(labelColor="#b4acc7", titleColor="#d8d0ec", gridColor="rgba(168,85,247,0.12)"),
+        ),
         tooltip=[
             alt.Tooltip("fecha_hora:T", title="Hora", format="%d/%m %H:%M:%S"),
             alt.Tooltip("valor:Q", title="Nivel", format=".0f"),
@@ -179,12 +337,12 @@ def panel():
         ],
     )
     area = base.mark_area(
-        line={"color": AZUL, "strokeWidth": 2},
+        line={"color": MORADO, "strokeWidth": 2.2},
         color=alt.Gradient(
             gradient="linear",
             stops=[
-                alt.GradientStop(color="rgba(56,189,248,0.04)", offset=0),
-                alt.GradientStop(color="rgba(56,189,248,0.45)", offset=1),
+                alt.GradientStop(color="rgba(168,85,247,0.03)", offset=0),
+                alt.GradientStop(color="rgba(168,85,247,0.42)", offset=1),
             ],
             x1=1, x2=1, y1=1, y2=0,
         ),
@@ -194,7 +352,7 @@ def panel():
     )
     zona = (
         alt.Chart(pd.DataFrame({"y": [umbral], "y2": [ymax]}))
-        .mark_rect(color=ROJO, opacity=0.10)
+        .mark_rect(color=ROJO, opacity=0.09)
         .encode(y=alt.Y("y:Q", scale=escala), y2="y2:Q")
     )
 
@@ -212,8 +370,11 @@ def panel():
         )
         return linea + etiqueta
 
-    grafico = zona + area + regla(umbral_mod, AMBAR, "Moderado") \
-        + regla(umbral, ROJO, "Crítico") + puntos
+    grafico = (
+        (zona + area + regla(umbral_mod, AMBAR, "Moderado") + regla(umbral, ROJO, "Crítico") + puntos)
+        .configure_view(strokeWidth=0, fill="#120e1d")
+        .configure(background="#120e1d")
+    )
     ancho_completo(st.altair_chart, grafico.properties(height=360))
 
     # ----- Tabla de lecturas almacenadas -----
@@ -235,31 +396,54 @@ def panel():
             "estado": "Estado",
         }
     )
-    ancho_completo(st.dataframe, tabla_lecturas, hide_index=True)
+    ancho_completo(
+        st.dataframe,
+        tabla_lecturas,
+        hide_index=True,
+        column_config={
+            "Fecha y hora": st.column_config.TextColumn("Fecha y hora", width="medium"),
+            "Dispositivo": st.column_config.TextColumn("Dispositivo", width="medium"),
+            "Variable": st.column_config.TextColumn("Variable", width="small"),
+            "Valor": st.column_config.NumberColumn("Valor", format="%.2f", width="small"),
+            "Unidad": st.column_config.TextColumn("Unidad", width="small"),
+            "Estado": st.column_config.TextColumn("Estado", width="small"),
+        },
+    )
 
     # ----- Bitácora -----
-    st.subheader("🚨 Bitácora de incidentes")
+    st.subheader("Bitácora de incidentes")
     ev = consultar(
         "SELECT fecha_hora, dispositivo, nivel_maximo, alerta_enviada, "
         "TIMESTAMPDIFF(SECOND, fecha_hora, NOW()) AS hace_seg "
         "FROM eventos ORDER BY id DESC LIMIT 20"
     )
     if ev.empty:
-        st.success("Sin incidentes registrados. Todo en calma. ✅")
+        st.success("Sin incidentes registrados.")
     else:
         reciente = ev["hace_seg"].min()
         if pd.notna(reciente) and reciente <= 300:
             st.error(f"Incidente de ruido excesivo hace {int(reciente)} s.")
         tabla = ev.drop(columns=["hace_seg"]).copy()
+        tabla["fecha_hora"] = pd.to_datetime(tabla["fecha_hora"]).dt.strftime("%d/%m/%Y %H:%M:%S")
         tabla["alerta_enviada"] = tabla["alerta_enviada"].map(
-            lambda v: "✅ Enviada" if v else "⏳ Pendiente"
+            lambda v: "Enviada" if v else "Pendiente"
         )
         tabla["nivel_maximo"] = tabla["nivel_maximo"].round(0).astype(int)
         tabla.columns = ["Fecha y hora", "Dispositivo", "Nivel máximo", "Alerta"]
-        ancho_completo(st.dataframe, tabla, hide_index=True)
+        ancho_completo(
+            st.dataframe,
+            tabla,
+            hide_index=True,
+            column_config={
+                "Fecha y hora": st.column_config.TextColumn("Fecha y hora", width="medium"),
+                "Dispositivo": st.column_config.TextColumn("Dispositivo", width="medium"),
+                "Nivel máximo": st.column_config.NumberColumn("Nivel máximo", format="%d", width="small"),
+                "Alerta": st.column_config.TextColumn("Alerta", width="small"),
+            },
+        )
 
     st.markdown(
-        f'<div class="pie">Última lectura: {ultimo["fecha_hora"]:%d/%m/%Y %H:%M:%S}'
+        f'<div class="pie-pagina">Última lectura: {ultimo["fecha_hora"]:%d/%m/%Y %H:%M:%S}'
         " · actualización automática cada 10 s</div>",
         unsafe_allow_html=True,
     )
