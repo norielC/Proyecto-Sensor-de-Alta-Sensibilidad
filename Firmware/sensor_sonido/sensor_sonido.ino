@@ -8,7 +8,7 @@
 const char* WIFI_SSID  = "Deysi";
 const char* WIFI_PASS  = "Nayelis27";
 const char* SERVER_URL = "http://192.168.0.13/api/lecturas";
-const char* DISPOSITIVO = "centinela-01";
+const char* DISPOSITIVO = "Centinela-01";
 
 // ---------- PINES ----------
 const int PIN_SENSOR   = 34;
