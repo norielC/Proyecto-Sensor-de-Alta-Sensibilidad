@@ -36,10 +36,20 @@ flowchart LR
 
 | Componente | Pin del ESP32 |
 |---|---|
-| Sensor de sonido (salida analógica) | GPIO 34 |
-| LED verde | GPIO 25 |
-| LED amarillo | GPIO 26 |
-| LED rojo | GPIO 27 |
+| Sensor de sonido (salida analógica) | esp:34 |
+| Sensor de sonido (SIG) | Riel superior positivo tp.18 |
+| Sensor de sonido (VCC) | Riel superior negativo tn.18 |
+| LED verde negativo | Riel superior negativo tn.21 |
+| LED verde positivo | c25 |
+| Resistor Led verde | b25 - esp:25 |
+| LED amarillo negativo | Riel superior negativo tn.26 |
+| LED amarillo positivo | c31 |
+| Resistor Led amarillo | b31 - esp:26 |
+| LED rojo negativo | Riel superior negativo tn.31 |
+| LED rojo positivo | c38 |
+| Resistor Led rojo | b38 - esp:27 |
+| Microcontrolador (GND.1) | Riel superior negativo tn.4 |
+| Microcontrolador (3V3) | Riel superior positivo tp.15 |
 
 Alimentación del sensor, resistencias de los LEDs y demás detalles del montaje: **completar según el montaje real** y agregar el diagrama en `docs/conexiones.png`.
 
