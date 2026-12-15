@@ -109,7 +109,7 @@ st.markdown(
 @st.fragment(run_every=10)
 def panel():
     df = consultar(
-        "SELECT fecha_hora, valor, estado, "
+        "SELECT fecha_hora, dispositivo, variable, valor, unidad, estado, "
         "TIMESTAMPDIFF(SECOND, fecha_hora, NOW()) AS hace_seg "
         "FROM lecturas ORDER BY id DESC LIMIT %s",
         (cantidad,),
@@ -215,6 +215,27 @@ def panel():
     grafico = zona + area + regla(umbral_mod, AMBAR, "Moderado") \
         + regla(umbral, ROJO, "Crítico") + puntos
     ancho_completo(st.altair_chart, grafico.properties(height=360))
+
+    # ----- Tabla de lecturas almacenadas -----
+    st.subheader("Lecturas almacenadas en base de datos")
+    df_lecturas = df.sort_values("fecha_hora", ascending=False).copy()
+    df_lecturas["fecha_hora"] = df_lecturas["fecha_hora"].dt.strftime("%d/%m/%Y %H:%M:%S")
+    df_lecturas["valor"] = df_lecturas["valor"].round(2)
+    df_lecturas["estado"] = df_lecturas["estado"].fillna("").replace("", "Sin estado")
+
+    tabla_lecturas = df_lecturas[
+        ["fecha_hora", "dispositivo", "variable", "valor", "unidad", "estado"]
+    ].rename(
+        columns={
+            "fecha_hora": "Fecha y hora",
+            "dispositivo": "Dispositivo",
+            "variable": "Variable",
+            "valor": "Valor",
+            "unidad": "Unidad",
+            "estado": "Estado",
+        }
+    )
+    ancho_completo(st.dataframe, tabla_lecturas, hide_index=True)
 
     # ----- Bitácora -----
     st.subheader("🚨 Bitácora de incidentes")
